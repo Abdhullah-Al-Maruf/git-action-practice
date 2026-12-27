@@ -14,19 +14,19 @@ match = first to 3 wins (options: 1 / 3 / 5), CPU = Easy/Medium/Hard, sound = of
 - [ ] **T0.1 — Confirm open decisions & create task board** · S · deps: none
   Accept the defaults above (or list changes). Create a working checklist from this file.
 
-- [ ] **T0.2 — Define theme tokens & base styles** (`src/app/globals.css`) · M · deps: T0.1
+- [x] **T0.2 — Define theme tokens & base styles** (`src/app/globals.css`) · M · deps: T0.1
   Keep `@import "tailwindcss";` first and `@import "@heroui/styles";` second. Add gesture accent colors (rock/paper/scissors), win/lose/draw semantic colors, gradient/aurora background utilities, and base font/body styling.
   Done: styles compile in dev; both required imports intact.
 
-- [ ] **T0.3 — Update root layout & metadata** (`src/app/layout.tsx`) · S · deps: none
+- [x] **T0.3 — Update root layout & metadata** (`src/app/layout.tsx`) · S · deps: none
   Set app title/description, clean up body classes, ensure full-height layout using existing Geist font variables. Keep `LayoutProps<"/">`.
   Done: page renders full height with no scroll gaps; metadata correct.
 
-- [ ] **T0.4 — Build shared UI primitives** (`src/components/ui/`) · M · deps: T0.2
+- [x] **T0.4 — Build shared UI primitives** (`src/components/ui/`) · M · deps: T0.2
   `GestureIcon` (inline SVG for rock/paper/scissors — no emoji), brand/logo mark, decorative background glow component.
   Done: icons render crisply at all sizes; typed props; no external icon dependency.
 
-- [ ] **T0.5 — Add keyframes & motion utilities** (`src/app/globals.css` or component CSS) · S · deps: T0.2
+- [x] **T0.5 — Add keyframes & motion utilities** (`src/app/globals.css` or component CSS) · S · deps: T0.2
   Keyframes for card press/hover, countdown pulse, reveal pop/flip, result banner entrance, score bump, confetti burst. All wrapped behind `prefers-reduced-motion` guard.
   Done: animations defined once and reusable via class names.
 
@@ -34,24 +34,24 @@ match = first to 3 wins (options: 1 / 3 / 5), CPU = Easy/Medium/Hard, sound = of
 
 ## Milestone M1 — Game Engine (pure TypeScript)
 
-- [ ] **T1.1 — Game rules module** (`src/lib/rps.ts`) · S · deps: none
+- [x] **T1.1 — Game rules module** (`src/lib/rps.ts`) · S · deps: none
   Types `Move`, `Outcome`; `getRoundOutcome(p1, p2)` covering all 9 combos; move metadata (label, accent key); no React/DOM imports.
   Done: exhaustive typed logic, no `any`.
 
-- [ ] **T1.2 — CPU strategy module** (`src/lib/rps.ts` or `src/lib/cpu.ts`) · M · deps: T1.1
+- [x] **T1.2 — CPU strategy module** (`src/lib/rps.ts` or `src/lib/cpu.ts`) · M · deps: T1.1
   `cpuChooseMove(difficulty, history)`:
   Easy = uniform random; Medium = avoids 3-peats / mild pattern weighting; Hard = Markov/frequency counter of player's recent moves with randomness injection. Always returns a valid `Move`.
   Done: all difficulties callable from pure function; no state leaks.
 
-- [ ] **T1.3 — Game state machine / reducer** (`src/lib/gameReducer.ts`) · L · deps: T1.1, T1.2
+- [x] **T1.3 — Game state machine / reducer** (`src/lib/gameReducer.ts`) · L · deps: T1.1, T1.2
   Phases: `mode-select` → `setup` → `choosing` → `handoff` → `revealing` → `round-result` → `match-over` (draws replay round). Actions: select mode, configure match, select move, handoff ack, reveal done, next round, rematch, change mode, reset. Derive `isMatchOver`, target wins, round number.
   Done: reducer is pure, all transitions typed, invalid actions are no-ops.
 
-- [ ] **T1.4 — Unit tests for engine & reducer** (`src/lib/*.test.ts`) · M · deps: T1.3 · **decision needed**
+- [x] **T1.4 — Unit tests for engine & reducer** (`src/lib/*.test.ts`) · M · deps: T1.3 · **decision needed**
   If Vitest approved: add dev dep + config, cover outcome matrix, CPU validity, scoring, draw replay, match end, rematch reset, invalid actions. If declined: skip and note manual verification in T7.3.
   Done: `npm test` passes (or task explicitly skipped in writing).
 
-- [ ] **T1.5 — Game state hook** (`src/hooks/useGame.ts`) · M · deps: T1.3
+- [x] **T1.5 — Game state hook** (`src/hooks/useGame.ts`) · M · deps: T1.3
   Wrap `useReducer`, own phase timers (CPU think/countdown, reveal hold) with cleanup, expose typed state + actions to UI.
   Done: timers never fire after unmount/phase change; rematch/change-mode resets cleanly.
 
@@ -59,19 +59,19 @@ match = first to 3 wins (options: 1 / 3 / 5), CPU = Easy/Medium/Hard, sound = of
 
 ## Milestone M2 — App Shell & Mode Selection
 
-- [ ] **T2.1 — Client shell & page wiring** (`src/components/game/GameShell.tsx`, `src/app/page.tsx`) · M · deps: T1.5, T0.3
+- [x] **T2.1 — Client shell & page wiring** (`src/components/game/GameShell.tsx`, `src/app/page.tsx`) · M · deps: T1.5, T0.3
   `GameShell` is `"use client"`; renders header (logo/title, theme toggle, settings trigger), responsive main container, and phase-based screen routing.
   Done: mobile and desktop containers centered with max width; no hydration warnings.
 
-- [ ] **T2.2 — Mode selection screen** (`src/components/game/ModeSelect.tsx`) · M · deps: T2.1, T0.4
+- [x] **T2.2 — Mode selection screen** (`src/components/game/ModeSelect.tsx`) · M · deps: T2.1, T0.4
   Two HeroUI `Card`/compound interactive mode cards: VS Computer and VS Friend, plus rules button. Clear hover/focus states, mobile-stacked layout.
   Done: selecting a mode advances state; keyboard operable.
 
-- [ ] **T2.3 — Rules modal** (`src/components/game/RulesModal.tsx`) · S · deps: T2.2
+- [x] **T2.3 — Rules modal** (`src/components/game/RulesModal.tsx`) · S · deps: T2.2
   HeroUI `Modal` explaining rules (rock beats scissors, etc.) and keyboard shortcuts using `Kbd`.
   Done: opens/closes via keyboard and pointer; focus returns to trigger.
 
-- [ ] **T2.4 — Match setup screen** (`src/components/game/MatchSetup.tsx`) · M · deps: T2.2
+- [x] **T2.4 — Match setup screen** (`src/components/game/MatchSetup.tsx`) · M · deps: T2.2
   Mode-specific labels: difficulty (CPU only) via `ToggleButtonGroup`/`Select`, match length (1/3/5 wins), player names (friend mode, with sensible defaults and max length validation).
   Done: values flow into reducer config; back action returns to mode select.
 
@@ -79,27 +79,27 @@ match = first to 3 wins (options: 1 / 3 / 5), CPU = Easy/Medium/Hard, sound = of
 
 ## Milestone M3 — VS Computer Gameplay
 
-- [ ] **T3.1 — Scoreboard component** (`src/components/game/Scoreboard.tsx`) · M · deps: T2.1
+- [x] **T3.1 — Scoreboard component** (`src/components/game/Scoreboard.tsx`) · M · deps: T2.1
   Player/CPU labels, live scores, target wins, current round, win-streak chip/badge; responsive compact mobile / expanded desktop variants.
   Done: updates instantly on score change; accessible text labels.
 
-- [ ] **T3.2 — Choice picker** (`src/components/game/ChoicePicker.tsx`) · M · deps: T0.4, T2.2
+- [x] **T3.2 — Choice picker** (`src/components/game/ChoicePicker.tsx`) · M · deps: T0.4, T2.2
   Three large gesture cards using GestureIcon + label; keyboard shortcuts `1/2/3` and `R/P/S`; disabled/busy state; press animation; `aria-label`s.
   Done: mouse, touch, and keyboard all fire selection once; layout works at 320px.
 
-- [ ] **T3.3 — Arena & countdown** (`src/components/game/GameArena.tsx`) · M · deps: T1.5, T3.2
+- [x] **T3.3 — Arena & countdown** (`src/components/game/GameArena.tsx`) · M · deps: T1.5, T3.2
   Renders prompt, CPU thinking/countdown ("Rock… Paper… Scissors… Shoot!"), then hands off to reveal. Reduced-motion skips/minimizes delays.
   Done: phase transitions run through reducer without stale closures.
 
-- [ ] **T3.4 — Round reveal** (`src/components/game/RoundReveal.tsx`) · M · deps: T3.3, T0.5
+- [x] **T3.4 — Round reveal** (`src/components/game/RoundReveal.tsx`) · M · deps: T3.3, T0.5
   Shows both chosen gestures head-to-head with labels, outcome banner (You win / CPU wins / Draw) with icon + color, score bump animation.
   Done: all 3 outcomes visually distinct by icon + text + color; `aria-live="polite"` announces outcome.
 
-- [ ] **T3.5 — Round history strip** (`src/components/game/RoundHistory.tsx`) · S · deps: T3.4
+- [x] **T3.5 — Round history strip** (`src/components/game/RoundHistory.tsx`) · S · deps: T3.4
   Recent rounds showing P1 move vs opponent move and outcome indicator; horizontally scrollable on mobile.
   Done: persists across rounds within match; resets on new match/rematch per chosen policy.
 
-- [ ] **T3.6 — Match end screen** (`src/components/game/MatchResult.tsx`) · M · deps: T3.4
+- [x] **T3.6 — Match end screen** (`src/components/game/MatchResult.tsx`) · M · deps: T3.4
   Winner announcement, final score, stats summary, Rematch and Change Mode buttons. CPU mode wording only.
   Done: rematch resets match state keeping config; change mode returns to mode select.
 
@@ -107,19 +107,19 @@ match = first to 3 wins (options: 1 / 3 / 5), CPU = Easy/Medium/Hard, sound = of
 
 ## Milestone M4 — VS Friend (Pass-and-Play)
 
-- [ ] **T4.1 — Turn indicator & friend arena** (`src/components/game/GameArena.tsx`) · S · deps: T2.4, T3.2
+- [x] **T4.1 — Turn indicator & friend arena** (`src/components/game/GameArena.tsx`) · S · deps: T2.4, T3.2
   Friend mode shows whose turn it is (P1/P2 names) and hides opponent's pending pick.
   Done: P2 turn prompt shows only P2's controls; P1's not-yet-revealed choice is absent from DOM and aria live regions.
 
-- [ ] **T4.2 — Handoff privacy screen** (`src/components/game/HandoffScreen.tsx`) · M · deps: T4.1
+- [x] **T4.2 — Handoff privacy screen** (`src/components/game/HandoffScreen.tsx`) · M · deps: T4.1
   Overlay between P1 and P2 choices ("Pass device to <P2 name>" + Continue). Arena content is not mounted/visible underneath.
   Done: no peek path via scrolling, DOM inspection text, or back navigation within the app.
 
-- [ ] **T4.3 — Friend reveal & result** (`src/components/game/RoundReveal.tsx`, `MatchResult.tsx`) · S · deps: T4.2, T3.4
+- [x] **T4.3 — Friend reveal & result** (`src/components/game/RoundReveal.tsx`, `MatchResult.tsx`) · S · deps: T4.2, T3.4
   Reveal shows both picks with player names; result uses P1/P2 wording and match winner uses the friend-mode variant.
   Done: no CPU-specific copy leaks into friend mode.
 
-- [ ] **T4.4 — Friend mode manual QA pass** · S · deps: T4.3
+- [x] **T4.4 — Friend mode manual QA pass** · S · deps: T4.3
   Play a full best-of-3 with keyboard only and touch only; verify handoff privacy, draws, rematch, and name display.
   Done: pass criteria met; note any fixes as follow-up tasks.
 
